@@ -19,19 +19,24 @@
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
+
+  <!-- ミミノバ本体公式 共通ヘッダー＆フッター -->
+  <link rel="stylesheet" href="miminoba-nav.css">
+  <script src="miminoba-nav.js" defer></script>
+
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7173517351502617" crossorigin="anonymous"></script>
 </head>
 <body>
+
+  <!-- ミミノバ公式 共通ヘッダー -->
+  <div id="miminoba-header"></div>
+
   <!-- スリム化ヘッダー -->
   <header class="slim-header">
     <div class="header-inner">
       <div class="header-nav-wrap">
-        <a href="https://miminoba.jp/" class="parent-site-link" title="ミミノバ TOPへ戻る">
-          <span class="back-arrow">←</span>
-          <img src="assets/logo.png" alt="ミミノバ" class="parent-logo-img">
-        </a>
         <a href="https://miminoba.jp/map/" class="sibling-link" title="全国 障害者割引マップを見る">
           🗺️ 割引マップ
         </a>
@@ -95,6 +100,9 @@
     
     <div id="map" class="map-container"></div>
   </main>
+
+  <!-- ミミノバ公式 共通フッター -->
+  <div id="miminoba-footer"></div>
 
   <!-- Google Maps JS API (Placesライブラリ付き) -->
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCN_Xslxoq4tfmgtssIPKHyixBWPQUpiRQ&libraries=places"></script>

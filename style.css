@@ -22,8 +22,9 @@ body {
   color: var(--text-main);
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
 /* ==========================================================================
@@ -154,17 +155,20 @@ main {
   display: flex;
   flex: 1;
   position: relative;
-  overflow: hidden;
+  width: 100%;
 }
 
 .sidebar {
   width: 460px;
+  height: calc(100vh - 130px);
+  min-height: 520px;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   z-index: 5;
   box-shadow: 2px 0 8px rgba(0,0,0,0.04);
+  flex-shrink: 0;
 }
 
 .sidebar-header {
@@ -572,9 +576,12 @@ main {
 /* ==========================================================================
    Map Container
    ========================================================================== */
+#map,
 .map-container {
   flex: 1;
-  height: 100%;
+  height: calc(100vh - 130px) !important;
+  min-height: 520px !important;
+  width: 100%;
 }
 
 /* ==========================================================================
@@ -582,6 +589,8 @@ main {
    ========================================================================== */
 @media (max-width: 900px) {
   body {
+    height: auto;
+    min-height: 100vh;
     overflow: auto;
   }
   
@@ -596,12 +605,15 @@ main {
   
   .sidebar {
     width: 100%;
-    height: 52vh;
+    height: 52vh !important;
+    min-height: 320px !important;
     border-right: none;
     border-bottom: 1px solid var(--border-color);
   }
   
+  #map,
   .map-container {
-    height: 48vh;
+    height: 48vh !important;
+    min-height: 280px !important;
   }
 }
