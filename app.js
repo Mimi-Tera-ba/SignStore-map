@@ -303,14 +303,14 @@ function checkPlacesBusinessStatus(data) {
             item.statusNote = '🛑 Googleマップ上で「閉業」が報告されています';
             item.url = '';
             updateChipCounts();
-            filterByGenre(currentGenreFilter);
+            filterByGenre(currentGenreFilter, false);
           } else if (place.business_status === 'CLOSED_TEMPORARILY') {
             console.warn(`[Places API検知] 一時休業が確認されました: ${item.name}`);
             item.status = 'temporary_closed';
             item.statusNote = '⚠️ Googleマップ上で「一時休業」が報告されています';
             item.url = '';
             updateChipCounts();
-            filterByGenre(currentGenreFilter);
+            filterByGenre(currentGenreFilter, false);
           }
         }
       });
@@ -351,7 +351,7 @@ function setupGenreChips() {
   });
 }
 
-function filterByGenre(genreKey) {
+function filterByGenre(genreKey, shouldFitBounds = true) {
   let filtered = signStoresData;
 
   if (genreKey === 'cafe') {
@@ -371,7 +371,9 @@ function filterByGenre(genreKey) {
   // 稼働中優先 ＋ 休業・閉業末尾ソート
   const sorted = sortStores(filtered);
   renderData(sorted);
-  fitMapToBounds(sorted);
+  if (shouldFitBounds) {
+    fitMapToBounds(sorted);
+  }
 }
 
 // 画面読み込み時に初期化
